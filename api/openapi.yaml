@@ -48,7 +48,7 @@ info:
     name: Commercial
     url: https://postboost.co/pages/terms
   title: PostBoost API
-  version: 1.66.3
+  version: 1.66.4
 servers:
 - description: Production
   url: https://postboost.co/app/api
@@ -17694,8 +17694,9 @@ components:
             (`instagram.ai_generated`) and YouTube's synthetic-media disclosure
             (`youtube.contains_synthetic_media`). The other networks have no API label. The response
             carries `X-AI-Disclosure: applied` when every network with a label got it. When omitted, a
-            post that attaches images made by the AI image endpoints is labelled automatically. See the
-            AI disclosure guide.
+            post that attaches images made by the AI image endpoints is labelled automatically on create,
+            or on update when the post has no earlier explicit decision. On update, leaving it out keeps
+            the post's earlier decision; send `false` to remove the label. See the AI disclosure guide.
           type: boolean
         allow_duplicate:
           default: false
